@@ -73,4 +73,3 @@ export default defineConfig([
 ])
 
 ```
-baki sab thik 
