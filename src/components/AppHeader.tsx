@@ -42,7 +42,7 @@ export function AppHeader({ route }: AppHeaderProps) {
                 e.preventDefault()
                 if (customUrl.trim()) setApiBase(customUrl.trim())
               }}
-              className="flex items-center gap-2"
+              className="flex w-full flex-wrap items-center gap-2 sm:w-auto"
             >
               <input
                 type="url"
@@ -50,7 +50,8 @@ export function AppHeader({ route }: AppHeaderProps) {
                 placeholder="https://...onrender.com"
                 value={customUrl}
                 onChange={(e) => setCustomUrl(e.target.value)}
-                className="rounded-lg bg-white px-3 py-1 text-xs text-slate-900 border-0 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-white"
+                aria-label={lang === 'hi' ? 'बैकएंड URL' : 'Backend URL'}
+                className="min-w-0 flex-1 rounded-lg bg-white px-3 py-1 text-xs text-slate-900 border-0 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-white"
               />
               <button
                 type="submit"
@@ -81,12 +82,12 @@ export function AppHeader({ route }: AppHeaderProps) {
       {/* Official Government of India & MP Tricolor Accent Line */}
       <div className="h-1 w-full bg-gradient-to-r from-orange-500 via-white to-emerald-600" />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 xl:flex-nowrap">
         {/* Left: Official MP Government & Portal Identity */}
-        <a href="#/ask" className="flex items-center gap-3 group shrink-0">
-          <MpGovLogo className="h-11 w-11 drop-shadow-xs transition-transform group-hover:scale-105" />
+        <a href="#/ask" className="group flex min-w-0 flex-1 items-center gap-3 xl:flex-none">
+          <MpGovLogo className="h-11 w-11 shrink-0 drop-shadow-xs transition-transform group-hover:scale-105" />
           <div className="border-l border-slate-200 pl-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 group-hover:text-indigo-900 transition-colors">
                 {lang === 'hi' ? 'भूमि विकास सहायक' : 'Bhumi Vikas Sahayak'}
               </span>
@@ -104,7 +105,7 @@ export function AppHeader({ route }: AppHeaderProps) {
         </a>
 
         {/* Center: Clean Text-Only Navigation Buttons */}
-        <nav className="flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200/80 shadow-2xs" aria-label="Main">
+        <nav className="order-last flex w-full min-w-0 items-center gap-1 overflow-x-auto rounded-xl border border-slate-200/80 bg-slate-100 p-1 shadow-2xs xl:order-none xl:w-auto" aria-label="Main">
           {NAV.map((item) => {
             const active = item.match.includes(route.page)
             return (
@@ -112,7 +113,7 @@ export function AppHeader({ route }: AppHeaderProps) {
                 key={item.key}
                 href={hrefFor(item.route)}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all duration-150 ${
+                className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-bold transition-all duration-150 ${
                   active
                     ? 'bg-slate-900 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-950 hover:bg-white/60'
@@ -129,6 +130,7 @@ export function AppHeader({ route }: AppHeaderProps) {
           <button
             type="button"
             onClick={() => setLang('hi')}
+            aria-pressed={lang === 'hi'}
             className={`rounded-md px-2.5 py-1 text-xs font-bold transition-all ${
               lang === 'hi'
                 ? 'bg-indigo-700 text-white shadow-2xs'
@@ -140,6 +142,7 @@ export function AppHeader({ route }: AppHeaderProps) {
           <button
             type="button"
             onClick={() => setLang('en')}
+            aria-pressed={lang === 'en'}
             className={`rounded-md px-2.5 py-1 text-xs font-bold transition-all ${
               lang === 'en'
                 ? 'bg-indigo-700 text-white shadow-2xs'
