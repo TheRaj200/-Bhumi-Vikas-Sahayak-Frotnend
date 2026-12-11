@@ -34,20 +34,26 @@ body {
   background: #94a3b8;
 }
 
-/* Reset input/textarea focus outlines so parent containers handle glowing borders cleanly */
-input, textarea, select {
-  outline: none !important;
-}
-input:focus, textarea:focus, select:focus,
-input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-/* Accessible focus ring for buttons & links */
-button:focus-visible, a:focus-visible {
+/* Keep keyboard focus visible across interactive controls. */
+:where(button, a, input, textarea, select):focus-visible {
   outline: 2px solid #6366f1;
   outline-offset: 2px;
+}
+
+/* Respect the user's motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in {
+    animation: none;
+  }
+  .glass-card {
+    transition: none;
+  }
+  .glass-card:hover {
+    transform: none;
+  }
 }
 
 /* Elegant text selection */
