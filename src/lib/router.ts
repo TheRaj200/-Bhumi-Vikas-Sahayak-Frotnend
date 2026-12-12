@@ -20,7 +20,14 @@ export type Route =
   | { page: 'benchmark' }
 
 export function parseHash(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
+  let parts: string[]
+  try {
+    parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
+  } catch (error) {
+    // Malformed percent-encoded links should not crash the application.
+    if (error instanceof URIError) return { page: 'ask' }
+    throw error
+  }
   const [first, second, third] = parts
   if (first === 'cases' && second && third === 'report') return { page: 'report', id: second }
   if (first === 'cases' && second) return { page: 'case', id: second }
